@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מדריך זיהוי מינרלים וסלעים</title>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--tx:#222;--mu:#6b6b66;--bd:#ddd8cc;--ac:#8a4b1f;--yes:#dff0dc;--yest:#1f5a1a;--no:#f6dcd8;--not:#8a2418;--hl:#fff3d1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1b1a18;--card:#262421;--tx:#eee9df;--mu:#a29d92;--bd:#3d3a34;--ac:#e0a070;--yes:#243a22;--yest:#a8dfa0;--no:#432420;--not:#f0aaa0;--hl:#3b3218}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:0 0 6px}
+.sub{color:var(--mu);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+.chip{display:inline-block;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:999px;padding:5px 12px;margin:3px;font:inherit;font-size:14px;cursor:pointer}
+.chip.yes{background:var(--yes);color:var(--yest);border-color:var(--yest)}
+.chip.no{background:var(--no);color:var(--not);border-color:var(--not);text-decoration:line-through}
+.chip.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.chip.sug{outline:2px solid var(--ac)}
+.hint{color:var(--mu);font-size:13px;margin:0 0 4px}
+.next{background:var(--hl);border-color:var(--ac)}
+.next b{font-size:18px}
+.btn{font:inherit;border:1px solid var(--ac);background:var(--card);color:var(--ac);border-radius:8px;padding:6px 14px;margin:6px 4px 0 0;cursor:pointer}
+.res{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.en{color:var(--mu);font-size:13px;direction:ltr}
+.tag{display:inline-block;font-size:12px;color:var(--mu);border:1px solid var(--bd);border-radius:6px;padding:0 6px;margin:2px}
+.tag.m{background:var(--yes);color:var(--yest);border-color:var(--yest)}
+.found{border:2px solid var(--yest)}
+summary{cursor:pointer;color:var(--mu);font-size:14px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eceff0;--card:#fff;--tx:#1d262c;--mu:#5d6a72;--bd:#cfd6d9;--ac:#2f7d63;--yes:#d6eee3;--yest:#14543d;--no:#f4dcd3;--not:#8f3a1f;--nx:#1f2a30}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12181c;--card:#1b2328;--tx:#e8ecee;--mu:#9aa8b0;--bd:#2d3a42;--ac:#4cb08e;--yes:#1d3b30;--yest:#9fe0c4;--no:#432a22;--not:#f0b49c;--nx:#26343d}}
+body{font-family:Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+h1,h2,.res b{font-family:"Frank Ruhl Libre",Georgia,"Times New Roman",serif}
+main{padding:0 16px 24px}
+.top{margin:0 -16px 18px;background:#1f2a30;color:#f3efe6}
+.top .in{padding:26px 20px 18px}
+.top h1{font-size:34px;line-height:1.15;font-weight:900;margin:0 0 6px}
+.top p{margin:0;color:#b9c3c8;font-size:15px}
+.strata{height:44px;background:linear-gradient(to bottom,#4a5560 0 22%,#c79a4b 22% 40%,#d9c7a0 40% 52%,#a8573a 52% 78%,#2f8f6f 78% 100%)}
+.card{border:0;border-inline-start:4px solid var(--ac);border-radius:3px}
+.card.found{border:0;border-inline-start:10px solid var(--ac)}
+.chip{border-radius:6px;padding:6px 12px}
+.chip.sug{outline:2px solid #c79a4b;outline-offset:1px}
+.card.next{background:var(--nx);color:#f3efe6;border-inline-start-color:#e0b25c}
+.next .hint{color:#b9c3c8}.next b{font-size:20px}
+.next .btn{background:transparent;color:#f3efe6;border-color:#e0b25c}
+.res b{font-size:19px}
+.tag{border-radius:3px}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="in"><h1>מדריך זיהוי מינרלים וסלעים</h1>
+<p>בחרו מה שאתם רואים בדגימה, והמדריך יצביע על הבדיקה הבאה.</p><p style="margin-top:4px;font-size:13px">לחיצה ראשונה: ✓ יש. שנייה: ✗ אין. שלישית: ביטול.</p></div><div class="strata"></div></header>
+
+<div id="next"></div>
+<div class="card"><h2>הבדיקות</h2><div id="tests"></div></div>
+<div class="card"><div class="res"><h2 id="cnt"></h2><button class="btn" id="reset">איפוס</button></div><div id="out"></div></div>
+<p class="sub">המדריך משתמש רק בעמודת תכונות מזהות. פריט שאין לגביו עדיין תכונות מזהות מופיע ברשימה נפרדת ולא נפסל.</p>
+</main>
+<script>
+const F={fz:"תוסס בחומצה",fp:"תוסס רק כשהוא אבקה",vs:"רך מאוד",sf:"נחרץ בציפורן / בקלות",hr:"קשה (יחסית או מאוד)",gl:"חורץ זכוכית",
+lm:"ברק מתכתי",lg:"ברק זכוכיתי",lf:"ברק שומני",lp:"ברק פנינתי",op:"אטום",tl:"שקוף-עכור",tp:"שקוף",
+cy:"צהוב / צהבהב",cg:"ירוק / כחול-ירוק",cb:"כחול",ck:"שחור / כהה",cgy:"אפור",cw:"לבן / בהיר / חסר צבע",cp:"ורוד-כתום",cc:"צבעי נחושת",mt:"מנומר / כמה צבעים",
+sb:"שרטוט בולט",sr:"שרטוט חום-אדום",sg:"שרטוט אפור-ירקרק",
+cu:"מבנה קובייתי",hx:"גביש הקסגונלי",cr:"מבנה גבישי",cl:"גבישים עמודיים",p9:"פצילות 90°",p6:"פצילות 60°-120°",pl:"פצילות לווחית",pw:"פצילות פחות ברורה",cn:"שבירה קונכיאדלית",
+mg:"מתמגנט",mp:"מתמגנט רק כשהוא אבקה",sa:"טעם מלוח",sm:"ריח חריף",
+mu:"עיסתי במים",ab:"סופח מים",ms:"חלק",gr:"מרקם גרגירי",fg:"גרגרים דקים / קטנטנים",lc:"גבישים גדולים",po:"נקבוביות / חללי אוויר",cm:"פריך",lt:"קל / צף במים",de:"צפוף / כבד",ly:"שכבות / שיכוב",li:"ליניאציה",fs:"שאריות מאובנים",ng:"גרגר שלא נראה בעין",an:"גרגר זוויתי",rd:"גרגר מעוגל"};
+const T=[["ac","חומצה","הטיפו חומצה מהולה על הדגימה (ואם לא קורה כלום, נסו על אבקה)",["fz","fp"]],
+["hd","קשיות","נסו לשרוט בציפורן, ואז בזכוכית",["vs","sf","hr","gl"]],
+["lu","ברק","הטו את הדגימה מול האור",["lm","lg","lf","lp"]],
+["tr","שקיפות","האם האור עובר דרך הדגימה?",["op","tl","tp"]],
+["co","צבע","הצבע של הדגימה עצמה",["cy","cg","cb","ck","cgy","cw","cp","cc","mt"]],
+["st","שרטוט","שפשפו על לוח חרסינה או על נייר",["sb","sr","sg"]],
+["fo","צורה ושבירה","התבוננו בצורת הגביש ובמשטחי השבירה",["cu","hx","cr","cl","p9","p6","pl","pw","cn"]],
+["sn","מגנט, טעם וריח","קירבו מגנט; הריחו; (טעימה רק בזהירות)",["mg","mp","sa","sm"]],
+["tx","מרקם וגרגרים","מגע, מים, ומה רואים בעין או בזכוכית מגדלת",["mu","ab","ms","gr","fg","lc","po","cm","lt","de","ly","li","fs","ng","an","rd"]]];
+const D=[
+["קלציט","Calcite","fz sf pl"],["ארגוניט","Aragonite","fz pw"],["גופרית","Sulfur","sm cy"],["גרפיט","Graphite","sb sf ck cgy lm lf"],
+["גבס","Gypsum","cw cgy sf"],["אנהידרט","Anhydrite","cw tp pl"],["דולומיט","Dolomite","fp hx"],["גלנה","Galena","lm op cu de"],
+["פיריט","Pyrite","lm cu"],["כלכופיריט","Chalcopyrite","cc sg"],["המטיט","Hematite","lm op sr"],["פלואוריט","Fluorite","cg tl"],
+["קורנדום","Corundum","gl hx"],["מגנטיט","Magnetite","mg"],["הליט","Halite","cu tl cw sa"],["סילוויט","Sylvite","cp tl cu sa"],
+["אוליבין","Olivine","cg lg"],["גרנט","Garnet","cu lg"],["קיאניט","Kyanite","cb cl lg tp"],["פירוקסן","Pyroxene","p9 ck cgy"],
+["אמפיבול","Amphibole","p6 ck cgy"],["מוסקוביט","Muscovite","pl tl cw"],["ביוטיט","Biotite","pl tl ck"],
+["טלק","Talc","vs lf cw cgy op"],["חרסית","Clay","mu sf fg"],["אשלגן פלדספר","K-Feldspar","cp p9"],["אלביט","Albite","cgy cw lg"],
+["קוורץ","Quartz","gl tl cr"],["פרידוטיט","Peridotite","cg cgy de"],["בזלת","Basalt","ck po gr"],["גברו","Gabbro","ck mp"],
+["אנדזיט","Andesite","ck fg"],["דיוריט","Diorite","ck cw"],["ריוליט","Rhyolite","cgy fg po"],["גרניט","Granite","mt hr"],
+["סקוריה","Scoria","ck cgy po"],["פומיס","Pumice","po lt cm"],["זכוכית געשית","Obsidian","lg tp ck"],
+["בראקציה","Breccia","an"],["קונגלומרט","Conglomerate","rd"],["פצלים","Shale","ly ng mu"],["חוואר","Marl","cy ab ng fz"],
+["סלע חוף","Beachrock","fz fs"],["סלע גיר","Limestone","fz hr"],["קירטון","Chalk","fz cm cw"],["צור","Chert","ms hr cn"],
+["פורצלניט","Porcelanite","cw cm ab"],["פוספוריט","Phosphorite","sm gr fs"],["סלע מלח","Saltrock (Halite)","sa cu tl"],
+["גבס (סלע)","Gypsum","tl cw pl"],["דולומיט (סלע)","Dolomite","fp hx"],["גיר מעיינות","Travertine","fz po"],
+["שיש","Marble","fz hr lg lp mt"],["קוורציט","Quartzite","gr gl"],["סלייט","Slate","ly ck"],["פיליט","Phyllite","ly lp"],
+["בלו שיסט","Blueschist","cb"],["גרין שיסט","Greenschist","cg"],["גנאייס","Gneiss","ly mt li lc"]
+].map(r=>({he:r[0],en:r[1],t:r[2].split(" ")}));
+
+let grp=null,obs={};
+const $=id=>document.getElementById(id);
+const ok=r=>(!grp||r.g===grp)&&Object.keys(obs).every(k=>obs[k]==="yes"?r.t.includes(k):!r.t.includes(k));
+
+function render(){
+ const pool=D.filter(r=>!grp||r.g===grp);
+ const all=pool.filter(ok), cand=all.filter(r=>r.t.length), unk=all.filter(r=>!r.t.length);
+ // suggestion
+ let best=null,bs=0;
+ if(cand.length>1)for(const k in F){ if(obs[k])continue;
+  const c=cand.filter(r=>r.t.includes(k)).length; const s=Math.min(c,cand.length-c);
+  if(s>bs){bs=s;best={k,c}} }
+ const tg=best&&T.find(t=>t[3].includes(best.k));
+ $("next").innerHTML=cand.length===1?`<div class="card next"><b>זוהה: ${cand[0].he}</b><p class="hint">נשאר מועמד אחד בעל נתונים. כדאי לאמת מול שאר התכונות שלו.</p></div>`
+ :best?`<div class="card next"><h2>הבדיקה הבאה המומלצת: ${tg[1]}</h2><b>${F[best.k]}?</b>
+  <p class="hint">${tg[2]}. ${best.c} מתוך ${cand.length} מועמדים עונים על זה, כך שהתשובה תפצל את הרשימה.</p>
+  <button class="btn" data-y="${best.k}">✓ כן</button><button class="btn" data-n="${best.k}">✗ לא</button></div>`
+ :cand.length>1?`<div class="card next"><b>אין בנתונים בדיקה שמפרידה בין המועמדים שנותרו</b><p class="hint">כנראה חסרות תכונות בטבלה עבורם.</p></div>`:"";
+ // tests
+ $("tests").innerHTML=T.map(t=>`<div><p class="hint"><b>${t[1]}</b> | ${t[2]}</p>${t[3].map(k=>`<button class="chip ${obs[k]||""} ${best&&best.k===k?"sug":""}" data-k="${k}">${obs[k]==="yes"?"✓ ":obs[k]==="no"?"✗ ":""}${F[k]}</button>`).join("")}</div>`).join("");
+ // results
+ $("cnt").textContent=`${cand.length} מועמדים`;
+ let h=cand.map(r=>`<div class="card ${cand.length===1?"found":""}"><div class="res"><b>${r.he}</b><span class="en">${r.en}</span></div><div>${r.t.map(k=>`<span class="tag ${obs[k]==="yes"?"m":""}">${F[k]}</span>`).join("")}</div></div>`).join("");
+ if(!cand.length)h=`<p class="hint">אין התאמה. ייתכן שאחת התצפיות שגויה, או שהתכונה חסרה בטבלה. נסו לבטל בדיקה אחת.</p>`;
+ if(unk.length)h+=`<details><summary>${unk.length} פריטים בלי נתוני זיהוי עדיין (לא נפסלו)</summary><p class="hint">${unk.map(r=>r.he).join(", ")}</p></details>`;
+ $("out").innerHTML=h;
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.g)grp=grp===d.g?null:d.g;
+ else if(d.k){const v=obs[d.k];if(!v)obs[d.k]="yes";else if(v==="yes")obs[d.k]="no";else delete obs[d.k]}
+ else if(d.y)obs[d.y]="yes";else if(d.n)obs[d.n]="no";
+ else if(b.id==="reset"){obs={};grp=null}
+ render();
+});
+render();
+</script>
+</body>
+</html>
